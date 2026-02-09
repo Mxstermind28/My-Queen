@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Queen ❤️</title>
+
+<style>
+body {
+margin: 0;
+height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: "Segoe UI", cursive;
+background: linear-gradient(135deg, #ff9ecb, #ffd6ec, #fff0f6);
+text-align: center;
+overflow: hidden;
+}
+
+.card {
+background: white;
+padding: 40px 30px;
+border-radius: 25px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+max-width: 320px;
+}
+
+h1 {
+color: #ff4f9a;
+margin-bottom: 10px;
+}
+
+p {
+font-size: 18px;
+color: #444;
+}
+
+button {
+margin-top: 20px;
+padding: 12px 25px;
+border: none;
+border-radius: 20px;
+font-size: 16px;
+cursor: pointer;
+background: #ff4f9a;
+color: white;
+transition: 0.3s;
+}
+
+button:hover {
+transform: scale(1.1);
+background: #ff2e84;
+}
+
+.hearts {
+position: fixed;
+top: 0;
+left: 0;
+pointer-events: none;
+}
+
+.heart {
+position: absolute;
+color: #ff4f9a;
+font-size: 20px;
+animation: float 4s linear infinite;
+}
+
+@keyframes float {
+0% {transform: translateY(0) scale(1);}
+100% {transform: translateY(-100vh) scale(1.5);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/mj0yVg7P6dM?autoplay=1&loop=1&playlist=mj0yVg7P6dM"
+frameborder="0" allow="autoplay">
+</iframe>
+
+<div class="card">
+<h1>My Queen 👑</h1>
+<p>Out of everyone in the world…</p>
+<p><b>Will you be my Valentine?</b></p>
+
+<button onclick="yesClicked()">YES ❤️</button>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+function yesClicked() {
+document.querySelector(".card").innerHTML =
+"<h1>You just made me the happiest person alive 💖</h1>" +
+"<p>I get to love you… and that means everything.</p>";
+createHearts();
+}
+
+function createHearts() {
+const container = document.getElementById("hearts");
+for (let i = 0; i < 30; i++) {
+let heart = document.createElement("div");
+heart.className = "heart";
+heart.innerHTML = "❤️";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+container.appendChild(heart);
+}
+}
+</script>
+
+</body>
+</html>
